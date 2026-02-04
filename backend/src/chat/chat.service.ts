@@ -1,16 +1,26 @@
 import { HttpService } from '@nestjs/axios';
 import { Injectable, HttpException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { firstValueFrom } from 'rxjs';
 
 @Injectable()
 export class ChatService {
-  private readonly lmStudioUrl =
-    process.env.LM_STUDIO_API_URL || 'http://localhost:1234/v1/chat/completions';
-  private readonly defaultModel = process.env.LM_STUDIO_MODEL || 'local-model';
-  private readonly apiKey = process.env.LM_STUDIO_API_KEY;
-  private readonly temperature = parseFloat(process.env.LM_STUDIO_TEMPERATURE || '0.7');
+  private readonly lmStudioUrl: string;
+  private readonly defaultModel: string;
+  private readonly apiKey?: string;
+  private readonly temperature: number;
 
-  constructor(private readonly httpService: HttpService) {}
+  constructor(
+    private readonly httpService: HttpService,
+    private readonly config: ConfigService,
+  ) {
+    this.lmStudioUrl =
+      this.config.get<string>('LM_STUDIO_API_URL') ||
+      'http://localhost:1234/v1/chat/completions';
+    this.defaultModel = this.config.get<string>('LM_STUDIO_MODEL') || 'local-model';
+    this.apiKey = this.config.get<string>('LM_STUDIO_API_KEY') || undefined;
+    this.temperature = parseFloat(this.config.get<string>('LM_STUDIO_TEMPERATURE') || '0.7');
+  }
 
   async sendMessage(message: string, model?: string): Promise<string> {
     const payload = {
