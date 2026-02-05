@@ -2,6 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "declaration": true,
+    "tsBuildInfoFile": "./dist/tsconfig.build.tsbuildinfo",
     "noEmit": false
   },
   "exclude": ["**/*.spec.ts", "src/**/*.test.ts", "node_modules", "dist"]
