@@ -1,45 +1,88 @@
-# Chatbot LM Studio (NestJS + Fastify + React)
+# LM Studio Chatbot Monorepo (NestJS + Fastify + React)
 
-Backend NestJS (Fastify) avec une route `/chat` qui proxifie vers votre API LM Studio, et frontend React minimal pour chatter.
+This repo is a small monorepo that connects a NestJS backend to a local LM Studio model and a minimal React UI.
 
-## Prérequis
+- **Backend**: NestJS + Fastify, uses `@lmstudio/sdk` to talk to LM Studio.
+- **Frontend**: Vite + React, sends chat messages to the backend.
+
+## Requirements
 - Node.js 18+
-- LM Studio API accessible (ex: `http://localhost:1234/v1/chat/completions`)
+- LM Studio installed and running (model loaded)
 
-## Démarrage rapide
+## Quick start
+
+```bash
+# install workspace deps
+npm install
+
+# backend env
+cp backend/.env.example backend/.env
+
+# frontend env
+cp frontend/.env.example frontend/.env
+
+# run both apps (turborepo)
+npm run dev
+```
+
+- Backend defaults to `http://localhost:3000`
+- Frontend defaults to `http://localhost:5173`
+
+## Environment variables
+
+**backend/.env**
+- `PORT=3000`
+- `LM_STUDIO_MODEL=your-model-name`
+- `LM_STUDIO_CLIENT_IDENTIFIER` (optional)
+- `LM_STUDIO_CLIENT_PASSKEY` (optional)
+
+**frontend/.env**
+- `VITE_API_BASE_URL=http://localhost:3000`
+
+## Backend endpoints
+
+The backend is split into:
+- **Respond module**: only the `respond` family (implemented)
+- **Utility module**: placeholders for other SDK methods (currently not implemented)
+
+### Respond endpoints (implemented)
+- `POST /chat/respond` (body = `ChatLike`)
+- `POST /chat/respond/string` (body: `{ "message": "..." }`)
+- `POST /chat/respond/messages` (body: `ChatInput`)
+- `POST /chat/respond/message` (body: `ChatMessageInput`)
+- `POST /chat/respond/history` (body: `ChatHistoryData`)
+- `POST /chat/respond/chat` (body: `Chat`)
+
+**Example (simple string)**
+```bash
+curl -X POST http://localhost:3000/chat/respond/string \
+  -H "Content-Type: application/json" \
+  -d '{"message":"Hello"}'
+```
+
+> Note: `respond` is **stateless**. You must send the full chat history you want the model to consider on each call.
+
+## Scripts
+
+From repo root:
+- `npm run dev` – run backend + frontend (turbo)
+- `npm run build` – build all apps
+- `npm run lint` / `npm run format` / `npm run clean`
+
+From app folders:
+- `backend/npm run dev` – NestJS watch mode
+- `frontend/npm run dev` – Vite dev server
+
+## Build / production
 
 ```bash
 # backend
 cd backend
-cp ../.env.example .env
-npm install
-npm run start:dev
-
-# frontend (nouvelle fenêtre)
-cd frontend
-npm install
-npm run dev -- --host
-```
-
-Le frontend écoute par défaut sur http://localhost:5173 et appelle le backend sur `VITE_API_BASE_URL` (par défaut http://localhost:3000).
-
-## Configuration
-- `.env` (backend) :
-  - `LM_STUDIO_API_URL` : endpoint LM Studio
-  - `LM_STUDIO_MODEL` : nom du modèle
-  - `LM_STUDIO_API_KEY` : optionnel, Bearer token
-  - `LM_STUDIO_TEMPERATURE` : float
-- `.env` (frontend) :
-  - `VITE_API_BASE_URL` : URL du backend
-
-## Endpoints
-- `POST /chat` body `{ "message": "...", "model?": "..." }`
-
-## Build/Prod
-```bash
-cd backend && npm run build
+npm run build
 node dist/main.js
 
-cd frontend && npm run build
+# frontend
+cd ../frontend
+npm run build
 npm run preview
 ```
