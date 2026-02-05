@@ -1,0 +1,19 @@
+{
+  "name": "chatbot-lm-studio-monorepo",
+  "private": true,
+  "packageManager": "npm@10.9.3",
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "dev": "turbo run dev --parallel --ui=stream",
+    "build": "turbo run build",
+    "lint": "turbo run lint --parallel",
+    "format": "turbo run format --parallel",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.2",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3",
+    "turbo": "^2.8.3"
+  }
+}

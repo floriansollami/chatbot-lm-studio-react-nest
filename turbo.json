@@ -1,0 +1,25 @@
+{
+  "$schema": "https://v2-8-3.turborepo.dev/schema.json",
+  "globalDependencies": ["backend/.env", "frontend/.env", "package.json", "turbo.json"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", "build/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "lint": {
+      "dependsOn": ["^lint"],
+      "outputs": []
+    },
+    "format": {
+      "outputs": []
+    },
+    "clean": {
+      "cache": false,
+      "outputs": ["dist/**", "build/**"]
+    }
+  }
+}
