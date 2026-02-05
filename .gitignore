@@ -1,9 +1,13 @@
 # dependencies
-node_modules
+**/node_modules/
 
 # builds
-backend/dist
-frontend/dist
+**/dist/
+**/build/
+**/out/
+
+# turbo cache
+**/.turbo/
 
 # logs
 npm-debug.log*
@@ -11,11 +15,17 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# env files (keep .env.example)
+**/.env
+**/.env.local
+**/.env.*.local
+
+# TypeScript
+**/*.tsbuildinfo
+
 # misc
 .DS_Store
-.env
-.env.local
 
 # editor
-.idea
-.vscode
+.idea/
+.vscode/
