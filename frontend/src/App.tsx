@@ -1,4 +1,4 @@
-import { FormEvent, KeyboardEvent, useMemo, useState } from 'react';
+import { KeyboardEvent, SyntheticEvent, useMemo, useState } from 'react';
 
 type ChatMessage = {
   role: 'user' | 'assistant';
@@ -38,6 +38,8 @@ function App() {
         body: JSON.stringify({ message: userContent }),
       });
 
+      console.log('ttttootototoooo');
+
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
@@ -54,7 +56,7 @@ function App() {
     }
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     sendMessage();
   };
