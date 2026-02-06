@@ -1,0 +1,8 @@
+### Respond (ChatLike)
+POST http://localhost:3000/respond/string
+Content-Type: application/json
+
+{
+  "message": "What's the color of the sun"
+}
+
