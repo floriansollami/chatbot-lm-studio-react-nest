@@ -29,13 +29,42 @@ export class RespondService {
     return result?.content ?? "";
   }
 
+  /**
+   * since awaited response is of type PredictionResult
+   */
   async respondFromString(message: string): Promise<string> {
     const result = await this.model.respond(message);
-    return result?.content ?? "";
+
+
+    console.dir(result, { depth: null });
+
+    return result.content;
+  }
+
+  async respondStructuredFromString(message: string) {
+    const result = await this.model.respond(message, {
+      structured: {
+        type: "json",
+        jsonSchema: {
+          type: "object",
+          properties: {
+            answer: { type: "string" },
+          },
+          required: ["answer"],
+          additionalProperties: false,
+        },
+      },
+    });
+
+    return {
+      raw: result.content,
+      parsed: this.tryParseJson(result.content),
+    };
   }
 
   async respondFromMessages(messages: ChatInput): Promise<string> {
     const result = await this.model.respond(messages);
+    console.log(result);
     return result?.content ?? "";
   }
 
@@ -52,5 +81,13 @@ export class RespondService {
   async respondFromChat(chat: Chat): Promise<string> {
     const result = await this.model.respond(chat);
     return result?.content ?? "";
+  }
+
+  private tryParseJson(content: string) {
+    try {
+      return JSON.parse(content);
+    } catch {
+      return null;
+    }
   }
 }

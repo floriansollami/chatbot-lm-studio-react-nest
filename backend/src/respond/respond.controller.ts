@@ -5,7 +5,7 @@ import {
   ChatLike,
   ChatMessageInput,
 } from "@lmstudio/sdk";
-import { Body, Controller, Post } from "@nestjs/common";
+import { Body, Controller, HttpException, Post, Query } from "@nestjs/common";
 import { RespondService } from "./respond.service";
 
 @Controller("respond")
@@ -21,6 +21,12 @@ export class RespondController {
   @Post("string")
   async respondFromString(@Body() body: { message: string }) {
     const reply = await this.respondService.respondFromString(body.message);
+    return { reply };
+  }
+
+   @Post("string/structured")
+  async respondStructuredFromString(@Body() body: { message: string }) {
+    const reply = await this.respondService.respondStructuredFromString(body.message);
     return { reply };
   }
 
